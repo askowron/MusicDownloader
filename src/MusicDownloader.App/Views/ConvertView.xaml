@@ -1,0 +1,149 @@
+<UserControl x:Class="MusicDownloader.App.Views.ConvertView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:MusicDownloader.App.Converters">
+    <UserControl.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="30,26,26,30">
+
+            <TextBlock Text="Konwertuj pliki lokalne" Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Style="{StaticResource PageSubtitleStyle}"
+                       Text="Przekonwertuj filmy i pliki audio na MP3, M4A, AAC, OGG, OPUS, FLAC lub WAV. Bez limitu liczby plików i bez opłat."/>
+
+            <!-- Strefa upuszczania -->
+            <Border x:Name="DropZone" Margin="0,20,0,0" CornerRadius="14" Padding="24,26" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1.5" AllowDrop="True"
+                    DragEnter="DropZone_DragEnter" DragLeave="DropZone_DragLeave" Drop="DropZone_Drop">
+                <StackPanel HorizontalAlignment="Center">
+                    <Border Width="56" Height="56" CornerRadius="16" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE8A5;" FontFamily="{DynamicResource IconFontFamily}" FontSize="24" Foreground="{DynamicResource AccentBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Przeciągnij i upuść pliki audio lub wideo tutaj" FontSize="15.5" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+                    <TextBlock Text="Obsługiwane: MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, MP4, MKV, WEBM, MOV, AVI i inne" Style="{StaticResource NoteStyle}"
+                               HorizontalAlignment="Center" TextAlignment="Center" Margin="0,5,0,0"/>
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Wybierz pliki…" Command="{Binding PickFilesCommand}" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Lista plików do konwersji -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,14,0,0" Visibility="{Binding HasPendingFiles, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Do konwersji" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
+                            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="9" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding PendingCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource GhostButtonStyle}" Content="Wyczyść listę" Command="{Binding ClearPendingCommand}"/>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding PendingFiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="12,9" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding ExtensionBadge}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding FileName}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding FilePath}"/>
+                                            <TextBlock Text="{Binding InfoText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding DurationText}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center" Margin="12,0,10,0"/>
+                                        <Button Grid.Column="3" Style="{StaticResource IconButtonStyle}" ToolTip="Usuń z listy"
+                                                Command="{Binding DataContext.RemovePendingCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE711;" FontFamily="{DynamicResource IconFontFamily}" FontSize="13"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Style="{StaticResource NoteStyle}" VerticalAlignment="Center"
+                                   Text="Pliki zostaną zapisane w folderze docelowym z ustawień. Jeśli plik o tej nazwie już istnieje, zostanie dodany numer (1), (2)…"/>
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButtonStyle}" Content="{Binding ConvertButtonText}" Command="{Binding ConvertCommand}" Margin="12,0,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Opcje audio -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,14,0,0" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Format" Style="{StaticResource SettingLabelStyle}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox Width="150" ItemsSource="{Binding Options.Formats}" SelectedItem="{Binding Options.SelectedFormat, Mode=TwoWay}"
+                                  DisplayMemberPath="Label" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                        <TextBlock Text="Jakość" Style="{StaticResource SettingLabelStyle}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox Width="190" ItemsSource="{Binding Options.Bitrates}" SelectedItem="{Binding Options.SelectedBitrate, Mode=TwoWay}"
+                                  DisplayMemberPath="Label" IsEnabled="{Binding Options.IsBitrateEnabled}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,10,0">
+                        <TextBlock Text="&#xE8B7;" FontFamily="{DynamicResource IconFontFamily}" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Options.OutputFolder}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="8,0,0,0"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Options.OutputFolder}"/>
+                    </StackPanel>
+                    <Button Grid.Column="3" Style="{StaticResource GhostButtonStyle}" Content="Otwórz folder"
+                            Command="{Binding DataContext.Download.OpenOutputFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Kolejka konwersji -->
+            <Grid Margin="0,24,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Kolejka konwersji" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
+                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="9" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center"
+                            Visibility="{Binding HasLocalJobs, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding LocalJobsCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                    </Border>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource GhostButtonStyle}" Content="Wyczyść ukończone"
+                        Command="{Binding DataContext.ClearFinishedCommand, RelativeSource={RelativeSource AncestorType=Window}}" VerticalAlignment="Center"/>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding LocalJobs}" ItemTemplate="{StaticResource JobCardTemplate}"/>
+
+            <Border CornerRadius="14" Padding="26" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    Visibility="{Binding HasLocalJobs, Converter={StaticResource BoolToVisInvert}}">
+                <TextBlock Text="Brak zadań konwersji. Dodaj pliki powyżej — możesz też przeciągnąć je z Eksploratora."
+                           Style="{StaticResource NoteStyle}" HorizontalAlignment="Center" TextAlignment="Center"/>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

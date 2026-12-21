@@ -1,0 +1,154 @@
+Licencja oprogramowania MusicDownloader
+
+Copyright (c) 2026 APPIT Adam Skowronski. Wszelkie prawa zastrzezone.
+
+- Autor: APPIT Adam Skowronski
+- Kontakt: info@appit.pl
+- Dobrowolne wsparcie projektu: https://buycoffee.to/rico
+
+Niniejsza licencja okresla zasady korzystania z programu MusicDownloader (wersja
+graficzna, wiersz polecen, kod zrodlowy, dokumentacja, aktualizacje i powiazane pliki -
+dalej: "Program"). Instalacja, uruchomienie lub jakiekolwiek korzystanie z Programu
+oznacza akceptacje niniejszej licencji. Jesli nie akceptujesz jej warunkow, nie instaluj
+i nie uzywaj Programu, a posiadane kopie usun.
+
+1. Prawa autorskie i wlasnosc intelektualna
+
+1. Program jest utworem chronionym prawem autorskim. Wszelkie prawa autorskie, prawa do
+kodu zrodlowego, kodu wynikowego, nazwy, dokumentacji, interfejsu i pozostalych
+elementow Programu naleza wylacznie do Autora i pozostaja przy Autorze.
+2. Niniejsza licencja nie przenosi na uzytkownika zadnych praw wlasnosci intelektualnej
+do Programu ani jego kodu. Udziela wylacznie ograniczonego, niewylacznego,
+nieprzenoszalnego i odwolywalnego prawa do korzystania z Programu na warunkach w niej
+opisanych.
+3. Program nie jest udostepniany na licencji open source. Zabronione jest, bez
+uprzedniej pisemnej zgody Autora:
+- kopiowanie, rozpowszechnianie, sprzedawanie, wynajmowanie, sublicencjonowanie ani
+udostepnianie Programu lub jego kopii osobom trzecim w calosci lub w czesci;
+- modyfikowanie, dekompilowanie, deobfuskacja, odtwarzanie kodu zrodlowego ani tworzenie
+utworow zaleznych na podstawie Programu (w zakresie, w jakim nie zabrania tego
+bezwzglednie obowiazujace prawo);
+- usuwanie, ukrywanie lub zmienianie informacji o Autorze, prawach autorskich, licencji
+ani oznaczen Programu;
+- wykorzystywanie nazwy, logo lub znakow Autora w sposob sugerujacy powiazanie, poparcie
+lub autorstwo bez jego zgody.
+
+2. Dozwolone korzystanie
+
+1. Program jest udostepniany bezplatnie - wszystkie funkcje sa dostepne bez oplat, kont
+i limitow.
+2. Autor udziela uzytkownikowi ograniczonego, niewylacznego, nieprzenoszalnego i
+odwolywalnego prawa do instalowania i uruchamiania Programu na wlasnych urzadzeniach
+oraz do korzystania z niego w celach zgodnych z prawem.
+3. Korzystanie z Programu w celach zarobkowych lub zawodowych jest dozwolone wylacznie w
+zakresie, w jakim jest zgodne z prawem i niniejsza licencja.
+4. Uzytkownik odpowiada za legalnosc sposobu, w jaki korzysta z Programu, oraz za tresci
+i pliki, ktore za jego pomoca pobiera, przetwarza, zapisuje lub rozpowszechnia.
+5. Niniejsza licencja nie ogranicza praw ani obowiazkow wynikajacych z licencji
+zewnetrznych komponentow open source wymienionych w pliku THIRD-PARTY-NOTICES.md (m.in.
+yt-dlp, FFmpeg, .NET). Komponenty te podlegaja wylacznie swoim wlasnym licencjom.
+
+3. Dobrowolne wsparcie (buycoffee.to)
+
+1. Wsparcie finansowe kierowane jest wylacznie jako dobrowolna darowizna wspierajaca
+rozwoj projektu i jest w pelni opcjonalne. Program jest i pozostaje darmowy niezaleznie
+od dokonania lub niedokonania wsparcia.
+2. Wsparcie nie stanowi zaplaty za Program, nie nabywa zadnych praw do Programu ani jego
+kodu, nie gwarantuje pomocy technicznej, aktualizacji, priorytetu wsparcia ani
+jakichkolwiek dodatkowych swiadczen.
+3. Wsparcie jest nieodwolalne i nie podlega zwrotowi, w zakresie dopuszczalnym przez
+prawo.
+
+4. Brak gwarancji
+
+PROGRAM JEST DOSTARCZANY W STANIE, W JAKIM JEST ("AS IS") I W ZAKRESIE, W JAKIM JEST
+DOSTEPNY ("AS AVAILABLE"), BEZ JAKICHKOLWIEK GWARANCJI - WYRAZNYCH, DOROZUMIANYCH,
+USTAWOWYCH ANI INNYCH, W TYM BEZ GWARANCJI PRZYDATNOSCI DO OKRESLONEGO CELU,
+PRZYDATNOSCI HANDLOWEJ, NIEZAWODNOSCI, DOSTEPNOSCI, BEZPIECZENSTWA, DOKLADNOSCI,
+KOMPLETNOSCI, BRAKU WAD, BRAKU PRZESZKOD W DZIALANIU, BRAKU WIRUSOW, ZGODNOSCI Z PRAWEM
+LUB NIENARUSZANIA PRAW OSOB TRZECICH.
+
+Autor nie gwarantuje, ze Program bedzie dzialal nieprzerwanie, poprawnie lub bez bledow,
+ze wady zostana usuniete, ze Program bedzie kompatybilny z danym systemem, urzadzeniem,
+przegladarka, serwisem internetowym lub narzedziem zewnetrznym ani ze jakiekolwiek
+pobrane lub przetworzone pliki beda kompletne, poprawne, bezpieczne lub zdatne do
+uzytku. Autor moze w dowolnym momencie zmienic, zaktualizowac, zawiesic lub zakonczyc
+rozwoj i udostepnianie Programu albo dowolnej jego funkcji, bez powiadomienia i bez
+odpowiedzialnosci.
+
+5. Wylaczenie odpowiedzialnosci
+
+W MAKSYMALNYM ZAKRESIE DOPUSZCZALNYM PRZEZ OBOWIAZUJACE PRAWO AUTOR NIE PONOSI ZADNEJ
+ODPOWIEDZIALNOSCI - KONTRAKTOWEJ, DELIKTOWEJ (W TYM ZA NEGLIGENCJE), Z TYTULU
+ODPOWIEDZIALNOSCI NA ZASADZIE RYZYKA, BEZ WZGLEDU NA PODSTAWE PRAWNA ANI TEORIE
+ODPOWIEDZIALNOSCI - ZA JAKIEKOLWIEK SZKODY, STRATY, KOSZTY LUB ROSZCZENIA, W TYM SZKODY
+BEZPOSREDNIE, POSREDNIE, PRZYPADKOWE, SPECJALNE, WYNIKOWE, PUNITIWNE I PRZYKLADOWE,
+UTRATE ZYSKOW, PRZYCHODOW, DANYCH, PLIKOW, NAGRAN, KONFIGURACJI, SPRZETU,
+OPROGRAMOWANIA, RENOMY, KLIENTOW, PRZERWE W DZIALALNOSCI, UTRATE POUFNOSCI LUB
+PRYWATNOSCI, KOSZTY POSTEPOWAN LUB ROSZCZENIA OSOB TRZECICH - POWSTALE W ZWIAZKU Z
+PROGRAMEM, JEGO UZYCIEM, NIEMOZNOSCIA UZYCIA, WADAMI, BLEDAMI, AWARIA, WYGASZENIEM
+DOSTEPU DO SERWISOW INTERNETOWYCH, ZMIANA ICH REGULAMINOW LUB DZIALANIA, A TAKZE W
+ZWIAZKU Z NARZEDZIAMI ZEWNETRZNYMI (YT-DLP, FFMPEG, .NET), NAWET JESLI AUTOR ZOSTAL
+POINFORMOWANY O MOZLIWOSCI WYSTAPIENIA TAKICH SZKOD.
+
+Bez ograniczenia powyzszego Autor nie ponosi odpowiedzialnosci za:
+
+1. tresci pobierane, przetwarzane, zapisywane lub rozpowszechniane za pomoca Programu -
+w tym za ich legalnosc, jakosc, poprawnosc, dostepnosc, zgodnosc z prawem autorskim,
+prawami pokrewnymi, prawem do wizerunku, ochrona danych osobowych, tajemnica
+przedsiebiorstwa lub jakimikolwiek innymi prawami osob trzecich;
+2. sposob i cel korzystania z Programu przez uzytkownika - w tym za naruszenie
+regulaminow serwisow internetowych (m.in. YouTube i innych), umow z dostawcami uslug,
+prawa miejscowego, przepisow eksportowych lub podatkowych;
+3. skutki pobierania tresci z internetu - w tym blokade, ograniczenie lub usuniecie
+konta, dostep ograniczony wiekiem, zmiane polityki serwisu, brak dostepu do tresci,
+bledy yt-dlp lub ffmpeg, uszkodzenie lub utrate plikow, danych albo sprzetu;
+4. dzialanie, dostepnosc, bezpieczenstwo i aktualizacje zewnetrznych narzedzi i uslug
+(yt-dlp, FFmpeg, .NET, serwisy internetowe, przegladarki, systemy cookies, proxy) oraz
+za pliki pobrane z ich oficjalnych zrodel;
+5. wykorzystanie Programu niezgodnie z prawem lub niniejsza licencja, w tym do
+naruszania praw osob trzecich, do pobierania tresci bez wymaganych uprawnien albo do
+dzialan stanowiacych czyn nieuczciwej konkurencji lub przestepstwo;
+6. utrate danych, plikow, nagran, ustawien, historii pobran, konfiguracji lub
+jakichkolwiek innych informacji przechowywanych na urzadzeniu uzytkownika, a takze za
+koniecznosc ponownego pobrania, konwersji lub odtworzenia plikow;
+7. dzialania lub zaniechania osob trzecich, w tym dostawcow internetu, operatorow
+serwisow, wlascicieli praw autorskich, organow panstwowych i innych uzytkownikow.
+
+Uzytkownik korzysta z Programu wylacznie na wlasne ryzyko i wlasna odpowiedzialnosc.
+
+6. Odpowiedzialnosc i zwolnienie z roszczen
+
+1. Uzytkownik ponosi wylaczna i pelna odpowiedzialnosc za swoje dzialania zwiazane z
+Programem, w szczegolnosci za pobieranie, przetwarzanie, przechowywanie i
+rozpowszechnianie tresci z internetu oraz za ich zgodnosc z prawem.
+2. Uzytkownik zobowiazuje sie uzywac Programu wylacznie do celow zgodnych z prawem i
+wylacznie w odniesieniu do tresci, do ktorych posiada wymagane uprawnienia (m.in. tresci
+wlasne, objete wolna licencja, w domenie publicznej lub za zgoda uprawnionego).
+3. Uzytkownik zobowiazuje sie zwolnic Autora z odpowiedzialnosci i w pelni zabezpieczyc
+go (w tym pokryc koszty obrony i uzasadnione koszty obslugi prawnej) przed wszelkimi
+roszczeniami, zadaniami, pozwami, karami, szkodami i kosztami zglaszanymi przez osoby
+trzecie lub organy, ktore wynikaja z korzystania przez uzytkownika z Programu, z tresci
+przez niego pobranych lub przetworzonych albo z naruszenia przez niego prawa lub
+niniejszej licencji.
+
+7. Postanowienia koncowe
+
+1. Jezeli ktorekolwiek postanowienie niniejszej licencji zostanie uznane za niewazne,
+bezskuteczne lub niewykonalne, pozostale postanowienia pozostaja w mocy, a postanowienie
+niewazne zastepuje sie postanowieniem waznym o mozliwie najblizszym celu, w
+szczegolnosci zapewniajacym najszersze dopuszczalne wylaczenie odpowiedzialnosci.
+2. W zakresie, w jakim obowiazujace prawo nie pozwala na wylaczenie lub ograniczenie
+odpowiedzialnosci, odpowiedzialnosc Autora jest ograniczona do minimalnego zakresu i
+kwoty bezwzglednie wymaganej przez to prawo. Zadne postanowienie niniejszej licencji nie
+wylacza odpowiedzialnosci, ktorej wylaczyc nie mozna ze wzgledu na bezwzglednie
+obowiazujace przepisy prawa.
+3. Brak podjecia przez Autora dzialan wobec naruszenia niniejszej licencji nie stanowi
+zrzeczenia sie prawa do pozniejszego dochodzenia swoich praw.
+4. Autor moze zmienic warunki niniejszej licencji w odniesieniu do przyszlych wersji
+Programu. Dalsze korzystanie z nowej wersji oznacza akceptacje zaktualizowanej licencji.
+5. W sprawach nieuregulowanych niniejsza licencja zastosowanie ma prawo polskie. Spory
+rozstrzyga sad wlasciwy dla siedziby Autora, o ile bezwzglednie obowiazujace przepisy
+nie stanowia inaczej.
+6. Niniejsza licencja stanowi calosc ustalen miedzy uzytkownikiem a Autorem w zakresie
+korzystania z Programu.

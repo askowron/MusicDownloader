@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MusicDownloader.Cli</RootNamespace>
+    <AssemblyName>musicdownloader</AssemblyName>
+    <Description>Wiersz poleceń klonu 4K YouTube to MP3 (bez limitów).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MusicDownloader.Core\MusicDownloader.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+﻿<Project>
+  <PropertyGroup>
+    <Version>1.0.4</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Product>MusicDownloader</Product>
+    <Company>APPIT Adam Skowroński</Company>
+    <Authors>APPIT Adam Skowroński</Authors>
+    <Copyright>Copyright © 2026 APPIT Adam Skowroński</Copyright>
+  </PropertyGroup>
+</Project>
