@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>MusicDownloader.Core</RootNamespace>
     <AssemblyName>MusicDownloader.Core</AssemblyName>
-    <Description>Rdzeń klonu 4K YouTube to MP3: pobieranie audio (yt-dlp), konwersja (ffmpeg), kolejka, historia, ustawienia.</Description>
+    <Description>Rdzeń MusicDownloader: pobieranie audio (yt-dlp), konwersja (ffmpeg), kolejka, historia, ustawienia.</Description>
   </PropertyGroup>
 
 </Project>

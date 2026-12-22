@@ -18,7 +18,7 @@ internal static class Program
         }
         if (args.Contains("--version"))
         {
-            Console.WriteLine($"MusicDownloader CLI {typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.1"} (klon 4K YouTube to MP3 — wszystkie funkcje bez limitów)");
+            Console.WriteLine($"MusicDownloader CLI {typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.1"} (wszystkie funkcje bez limitów)");
             return 0;
         }
 
@@ -253,7 +253,7 @@ internal static class Program
     private static void PrintHelp()
     {
         Console.WriteLine("""
-            MusicDownloader — klon 4K YouTube to MP3 dla .NET 10 (wszystkie funkcje bez limitów i opłat)
+            MusicDownloader — pobieranie i konwersja audio dla .NET 10 (wszystkie funkcje bez limitów i opłat)
 
             Użycie:
               musicdownloader <url>... [opcje]              pobierz audio z filmów / playlist / kanałów

@@ -38,7 +38,7 @@
                     </Border>
                     <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="MusicDownloader" FontSize="17" FontWeight="Bold"/>
-                        <TextBlock Text="klon 4K YouTube to MP3" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0"/>
+                        <TextBlock Text="Pobieranie i konwersja audio" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0"/>
                     </StackPanel>
                 </Grid>
 

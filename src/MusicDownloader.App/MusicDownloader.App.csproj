@@ -8,8 +8,8 @@
     <AssemblyName>MusicDownloader</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Description>MusicDownloader — klon 4K YouTube to MP3 dla .NET 10: wszystkie funkcje bez limitów i opłat.</Description>
-    <AssemblyTitle>MusicDownloader — klon 4K YouTube to MP3 (bez limitów)</AssemblyTitle>
+    <Description>MusicDownloader — pobieranie i konwersja audio dla .NET 10.</Description>
+    <AssemblyTitle>MusicDownloader</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>

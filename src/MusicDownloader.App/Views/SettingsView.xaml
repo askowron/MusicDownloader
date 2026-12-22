@@ -67,7 +67,7 @@
                         </StackPanel>
                     </Grid>
                     <TextBlock Style="{StaticResource NoteStyle}" Margin="210,0,0,14"
-                               Text="320 kbps, 256 kbps i audio HQ (najlepszy strumień dostępny w serwisie) są w klonie w pełni darmowe."/>
+                               Text="320 kbps, 256 kbps i audio HQ (najlepszy strumień dostępny w serwisie) są w pełni darmowe."/>
 
                     <ToggleButton Style="{StaticResource SwitchStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,14"
                                   Content="Osadzaj okładkę w pliku audio (jeśli utwór ma miniaturę)"
@@ -249,7 +249,7 @@
                 <StackPanel>
                     <TextBlock Text="Informacje i dane" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,12"/>
                     <TextBlock Style="{StaticResource NoteStyle}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}"
-                               Text="MusicDownloader to darmowy klon 4K YouTube to MP3 dla .NET 10. Wszystkie funkcje premium — playlisty i kanały bez limitu, równoległe pobieranie, 320 kbps, audio HQ, treści prywatne — są odblokowane na zawsze, bez konta, licencji i opłat."/>
+                               Text="MusicDownloader to darmowy program do pobierania i konwertowania audio dla .NET 10. Wszystkie funkcje — playlisty i kanały bez limitu, równoległe pobieranie, 320 kbps, audio HQ, treści prywatne — są dostępne na zawsze, bez konta, licencji i opłat."/>
                     <TextBlock Style="{StaticResource NoteStyle}" Margin="0,10,0,0">
                         <Run Text="Katalog danych: "/><Run Text="{Binding DataFolderText, Mode=OneWay}"/>
                     </TextBlock>

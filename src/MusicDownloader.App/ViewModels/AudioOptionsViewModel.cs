@@ -100,7 +100,7 @@ public sealed class AudioOptionsViewModel : ObservableObject
 
     public string QualityHint => IsLossless
         ? "Format bezstratny — przepływność nie ma zastosowania."
-        : $"Jakość {_settings.DefaultBitrate} kbps. W klonie 320 kbps i audio HQ są w pełni darmowe.";
+        : $"Jakość {_settings.DefaultBitrate} kbps. 320 kbps i audio HQ są w pełni darmowe.";
 
     private void RebuildBitrates()
     {
