@@ -234,7 +234,7 @@
                     </StackPanel>
 
                     <StackPanel Margin="0,14,0,0" Visibility="{Binding IsToolsBusy, Converter={StaticResource BoolToVis}}">
-                        <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ToolsProgress}"
+                        <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ToolsProgress, Mode=OneWay}"
                                      IsIndeterminate="{Binding ShowToolsProgress, Converter={StaticResource InverseBool}}"/>
                         <TextBlock Text="{Binding ToolsBusyText}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0"/>
                     </StackPanel>

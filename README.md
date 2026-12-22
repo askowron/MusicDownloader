@@ -6,7 +6,7 @@ Aplikacja desktopowa dla Windows do pobierania audio z YouTube i ponad 1000 inny
 oraz konwertowania lokalnych plików audio/wideo (przez `ffmpeg`). Interfejs w języku polskim, ciemny motyw,
 wbudowany odtwarzacz podglądu, historia pobrań i CLI.
 
-> Wersja: **1.0.4** · Platforma: Windows 10/11 x64 · .NET 10 (`net10.0-windows`) · WPF
+> Wersja: **1.0.5** · Platforma: Windows 10/11 x64 · .NET 10 (`net10.0-windows`) · WPF
 
 ---
 
@@ -87,12 +87,12 @@ Po uruchomieniu aplikacji zobaczysz:
 
 ### Instalator NSIS (zalecane)
 ```
-publish\MusicDownloader-1.0.4-setup.exe
+publish\MusicDownloader-1.0.5-setup.exe
 ```
 - Instaluje program dla wszystkich użytkowników w `C:\Program Files\MusicDownloader` (wymaga uprawnień administratora).
 - Tworzy skróty w menu Start i (opcjonalnie) na pulpicie oraz wpis w „Aplikacje i funkcje” z deinstalatorem `Uninstall.exe`.
 - Sprawdza obecność .NET 10 Desktop Runtime (x64); w razie braku proponuje otwarcie strony pobierania.
-- Instalacja cicha: `MusicDownloader-1.0.4-setup.exe /S` (opcjonalnie `/D=C:\Ścieżka`), deinstalacja cicha: `"C:\Program Files\MusicDownloader\Uninstall.exe" /S`
+- Instalacja cicha: `MusicDownloader-1.0.5-setup.exe /S` (opcjonalnie `/D=C:\Ścieżka`), deinstalacja cicha: `"C:\Program Files\MusicDownloader\Uninstall.exe" /S`
   (dane w `%AppData%\MusicDownloader` zostają; deinstalacja z okna pyta, czy je usunąć).
 - Ikony i bitmapy kreatora (ekran powitalny, nagłówek) są w stylu aplikacji — generuje je `installer\make-assets.ps1`.
 
@@ -131,7 +131,7 @@ Opcjonalne argumenty startowe GUI: `--settings`, `--convert`, `--history` (otwie
 ```
 MusicDownloader/
 ├─ LICENSE.md                   # licencja programu (APPIT Adam Skowroński, info@appit.pl)
-├─ Directory.Build.props        # wspólna wersja (1.0.4) i ustawienia kompilacji
+├─ Directory.Build.props        # wspólna wersja (1.0.5) i ustawienia kompilacji
 ├─ MusicDownloader.sln
 ├─ build.ps1                    # testy + publikacja aplikacji
 ├─ build-installer.ps1          # publikacja + instalator NSIS (publish\MusicDownloader-<wersja>-setup.exe)
@@ -167,7 +167,7 @@ MusicDownloader/
 
 ## Porównanie z 4K YouTube to MP3 (26.4)
 
-| Funkcja | Oryginał | MusicDownloader 1.0.4 |
+| Funkcja | Oryginał | MusicDownloader 1.0.5 |
 |---|---|---|
 | Pobieranie z YouTube i innych serwisów | ✔ | ✔ (yt-dlp: 1000+ serwisów) |
 | Playlisty i kanały w całości | limit / premium | **bez limitu** |
