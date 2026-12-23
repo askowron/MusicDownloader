@@ -159,7 +159,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Style="{StaticResource NoteStyle}" VerticalAlignment="Center"
-                                   Text="Wszystkie pozycje są zaznaczone domyślnie. Numeracja plików i plik .m3u zostaną utworzone automatycznie."/>
+                                   Text="Wszystkie pozycje są zaznaczone domyślnie. Numeracja plików i plik .m3u8 zostaną utworzone automatycznie."/>
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Content="{Binding DownloadSelectedText}" Command="{Binding DownloadSelectedCommand}" Margin="12,0,0,0"/>
                         <Button Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}" Content="{Binding DownloadAllText}" Command="{Binding DownloadAllCommand}" Margin="10,0,0,0"/>
                     </Grid>

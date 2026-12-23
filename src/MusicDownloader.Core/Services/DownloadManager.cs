@@ -3,7 +3,7 @@ using MusicDownloader.Core.Models;
 
 namespace MusicDownloader.Core.Services;
 
-/// <summary>Grupa zadań należących do jednej playlisty/kanału (do generowania pliku .m3u).</summary>
+/// <summary>Grupa zadań należących do jednej playlisty/kanału (do generowania pliku .m3u8).</summary>
 public sealed class PlaylistGroup
 {
     private readonly object _gate = new();
@@ -36,7 +36,7 @@ public sealed class PlaylistGroup
 
 /// <summary>
 /// Kolejka pobrań i konwersji: równoległość bez limitu licencji, anulowanie, ponawianie,
-/// historia oraz automatyczne generowanie playlist .m3u.
+/// historia oraz automatyczne generowanie playlist .m3u8.
 /// </summary>
 public sealed class DownloadManager : IDisposable
 {
@@ -79,7 +79,7 @@ public sealed class DownloadManager : IDisposable
         get { lock (_gate) return _all.Count(j => j.Status == JobStatus.Queued && !j.IsRemoved); }
     }
 
-    /// <summary>Tworzy grupę playlisty (katalog + ścieżka .m3u) na podstawie bieżących ustawień.</summary>
+    /// <summary>Tworzy grupę playlisty (katalog + ścieżka .m3u8) na podstawie bieżących ustawień.</summary>
     public PlaylistGroup CreatePlaylist(string title)
     {
         var safeTitle = FilenameSanitizer.Sanitize(title, 100);
@@ -93,7 +93,7 @@ public sealed class DownloadManager : IDisposable
         {
             // Katalog zostanie utworzony ponownie przy starcie pobierania.
         }
-        var m3uPath = Settings.GenerateM3u ? Path.Combine(folder, safeTitle + ".m3u") : null;
+        var m3uPath = Settings.GenerateM3u ? Path.Combine(folder, safeTitle + ".m3u8") : null;
         var group = new PlaylistGroup { Title = title, Folder = folder, M3uPath = m3uPath };
         lock (_gate)
             _playlists[group.Id] = group;

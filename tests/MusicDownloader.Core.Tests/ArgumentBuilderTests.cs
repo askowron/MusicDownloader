@@ -63,7 +63,7 @@ public class YtDlpArgumentBuilderTests
         Assert.Contains("--no-playlist", args);
         Assert.Contains("--no-simulate", args);
         Assert.Equal("home:C:\\Muzyka", args[args.IndexOf("-P") + 1]);
-        Assert.Equal("%(title)s.%(ext)s", args[args.IndexOf("-o") + 1]);
+        Assert.Equal("%(mdl_name)s.%(ext)s", args[args.IndexOf("-o") + 1]);
         Assert.Equal("mp3", args[args.IndexOf("--audio-format") + 1]);
         Assert.Equal("320K", args[args.IndexOf("--audio-quality") + 1]);
         Assert.Equal("bestaudio/best", args[args.IndexOf("-f") + 1]);
@@ -107,7 +107,7 @@ public class YtDlpArgumentBuilderTests
         var settings = new AppSettings { NumeratePlaylistFiles = true, SkipDuplicates = true };
         var job = CreateJob(AudioFormat.Mp3, 256, "group1", 7);
         var args = YtDlpArgumentBuilder.BuildDownloadArgs(job, settings, Tools, @"C:\data\archive.txt");
-        Assert.Equal("07 - %(title)s.%(ext)s", args[args.IndexOf("-o") + 1]);
+        Assert.Equal("07 - %(mdl_name)s.%(ext)s", args[args.IndexOf("-o") + 1]);
         Assert.Equal(@"C:\data\archive.txt", args[args.IndexOf("--download-archive") + 1]);
         Assert.Equal("256K", args[args.IndexOf("--audio-quality") + 1]);
     }
@@ -118,8 +118,41 @@ public class YtDlpArgumentBuilderTests
         var settings = new AppSettings { NumeratePlaylistFiles = false };
         var job = CreateJob(AudioFormat.Mp3, 128, "group1", 7);
         var args = YtDlpArgumentBuilder.BuildDownloadArgs(job, settings, Tools, null);
-        Assert.Equal("%(title)s.%(ext)s", args[args.IndexOf("-o") + 1]);
+        Assert.Equal("%(mdl_name)s.%(ext)s", args[args.IndexOf("-o") + 1]);
         Assert.DoesNotContain("--download-archive", args);
+    }
+
+    [Fact]
+    public void Mp3_download_disables_id3v1_written_as_raw_utf8()
+    {
+        var args = YtDlpArgumentBuilder.BuildDownloadArgs(CreateJob(), new AppSettings(), Tools);
+        Assert.Contains("Metadata+ffmpeg_o:-write_id3v1 0", args);
+        Assert.Contains("EmbedThumbnail+ffmpeg_o:-write_id3v1 0", args);
+
+        var flac = YtDlpArgumentBuilder.BuildDownloadArgs(CreateJob(AudioFormat.Flac), new AppSettings(), Tools);
+        Assert.DoesNotContain("--postprocessor-args", flac);
+    }
+
+    [Theory]
+    [InlineData("Wieź mnie koniku | Polska Piosenka", "Wieź mnie koniku - Polska Piosenka")]
+    [InlineData("\"Słoneczko już zaszło\"", "'Słoneczko już zaszło'")]
+    [InlineData("AC/DC: Live 20:30?", "AC-DC - Live 20-30")]
+    [InlineData("Zażółć <gęślą> *jaźń*", "Zażółć gęślą jaźń")]
+    [InlineData("???", "audio")]
+    public void File_name_replacements_use_plain_characters_and_keep_polish_letters(string title, string expected)
+    {
+        var args = YtDlpArgumentBuilder.BuildDownloadArgs(CreateJob(), new AppSettings(), Tools);
+        Assert.Equal("title:%(mdl_name)s", args[args.IndexOf("--parse-metadata") + 1]);
+
+        var name = title;
+        for (var i = 0; i < args.Count; i++)
+        {
+            if (args[i] != "--replace-in-metadata")
+                continue;
+            Assert.Equal("mdl_name", args[i + 1]); // tytuł w tagach ma pozostać oryginalny
+            name = System.Text.RegularExpressions.Regex.Replace(name, args[i + 2], args[i + 3]);
+        }
+        Assert.Equal(expected, name);
     }
 
     [Fact]

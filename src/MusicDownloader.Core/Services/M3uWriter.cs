@@ -2,9 +2,12 @@ using System.Text;
 
 namespace MusicDownloader.Core.Services;
 
-/// <summary>Generowanie plików playlist .m3u dla pobranych playlist, kanałów i wyników wyszukiwania.</summary>
+/// <summary>Generowanie plików playlist .m3u8 (UTF-8) dla pobranych playlist, kanałów i wyników wyszukiwania.</summary>
 public static class M3uWriter
 {
+    /// <summary>UTF-8 ze znacznikiem BOM — bez niego Winamp czyta plik jako ANSI („mÃ³j” zamiast „mój”), nawet przy rozszerzeniu .m3u8.</summary>
+    private static readonly Encoding FileEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true);
+
     public static void Write(string m3uPath, string playlistTitle, IEnumerable<(string FilePath, string Title, double DurationSeconds)> entries)
     {
         var sb = new StringBuilder();
@@ -24,22 +27,26 @@ public static class M3uWriter
         var parent = Path.GetDirectoryName(full);
         if (!string.IsNullOrEmpty(parent))
             Directory.CreateDirectory(parent);
-        File.WriteAllText(full, sb.ToString(), new UTF8Encoding(false));
+        File.WriteAllText(full, sb.ToString(), FileEncoding);
     }
 
     /// <summary>
-    /// Dopisuje nowe wpisy do istniejącego pliku .m3u (bez duplikowania ścieżek) — dzięki temu
+    /// Dopisuje nowe wpisy do istniejącego pliku .m3u8 (bez duplikowania ścieżek) — dzięki temu
     /// pobranie kolejnej partii tej samej playlisty nie kasuje poprzednich pozycji.
+    /// Gdy pliku .m3u8 jeszcze nie ma, przejmuje wpisy ze starszego .m3u (wersje do 1.0.6 zapisywały w nim UTF-8).
     /// </summary>
     public static void MergeWrite(string m3uPath, string playlistTitle, IEnumerable<(string FilePath, string Title, double DurationSeconds)> entries)
     {
         var existingPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var lines = new List<string>();
-        if (File.Exists(m3uPath))
+        var sourcePath = m3uPath;
+        if (!File.Exists(sourcePath) && Path.GetExtension(m3uPath).Equals(".m3u8", StringComparison.OrdinalIgnoreCase))
+            sourcePath = Path.ChangeExtension(m3uPath, ".m3u");
+        if (File.Exists(sourcePath))
         {
             try
             {
-                lines.AddRange(File.ReadAllLines(m3uPath, Encoding.UTF8));
+                lines.AddRange(File.ReadAllLines(sourcePath, Encoding.UTF8));
                 foreach (var line in lines)
                 {
                     var t = line.Trim();
@@ -80,13 +87,13 @@ public static class M3uWriter
             added++;
         }
 
-        if (lines.Count == 0 || added > 0)
+        if (lines.Count == 0 || added > 0 || sourcePath != m3uPath)
         {
             var full = Path.GetFullPath(m3uPath);
             var parent = Path.GetDirectoryName(full);
             if (!string.IsNullOrEmpty(parent))
                 Directory.CreateDirectory(parent);
-            File.WriteAllText(full, sb.ToString(), new UTF8Encoding(false));
+            File.WriteAllText(full, sb.ToString(), FileEncoding);
         }
     }
 

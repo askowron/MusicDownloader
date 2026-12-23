@@ -104,7 +104,7 @@
                                   Content="Numeruj pliki w playlistach (01 - Tytuł, 02 - Tytuł…)"
                                   IsChecked="{Binding Settings.NumeratePlaylistFiles, Mode=TwoWay}"/>
                     <ToggleButton Style="{StaticResource SwitchStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,14"
-                                  Content="Generuj pliki .m3u dla pobranych playlist i wyników wyszukiwania"
+                                  Content="Generuj pliki .m3u8 dla pobranych playlist i wyników wyszukiwania"
                                   IsChecked="{Binding Settings.GenerateM3u, Mode=TwoWay}"/>
                     <ToggleButton Style="{StaticResource SwitchStyle}" HorizontalAlignment="Stretch"
                                   Content="Pomijaj duplikaty w playlistach (archiwum pobranych identyfikatorów)"

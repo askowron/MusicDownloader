@@ -303,7 +303,7 @@ public sealed class MainViewModel : ObservableObject
 
     private void OnPlaylistCompleted(PlaylistGroup group)
     {
-        var m3uInfo = group.M3uPath is not null && File.Exists(group.M3uPath) ? "  •  zapisano playlistę .m3u" : "";
+        var m3uInfo = group.M3uPath is not null && File.Exists(group.M3uPath) ? "  •  zapisano playlistę .m3u8" : "";
         ShowToast($"Playlista „{group.Title}” zakończona{m3uInfo}", 4.5);
     }
 

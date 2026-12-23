@@ -224,6 +224,55 @@ public class M3uWriterTests
         }
     }
 
+    [Fact]
+    public void MergeWrite_takes_over_entries_from_legacy_m3u()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "musicdownloader-m3u-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var legacy = Path.Combine(dir, "lista.m3u");
+            var current = Path.Combine(dir, "lista.m3u8");
+            M3uWriter.MergeWrite(legacy, "Lista", new[] { (Path.Combine(dir, "01 - Żółć.mp3"), "Żółć", 10.0) });
+            M3uWriter.MergeWrite(current, "Lista", new[] { (Path.Combine(dir, "02 - B.mp3"), "B", 20.0) });
+
+            var text = File.ReadAllText(current);
+            Assert.Equal(1, CountOccurrences(text, "#EXTM3U"));
+            Assert.Contains("01 - Żółć.mp3", text);
+            Assert.Contains("02 - B.mp3", text);
+            Assert.True(File.Exists(legacy));
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
+    }
+
+    [Fact]
+    public void Playlists_start_with_single_utf8_bom_required_by_winamp()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "musicdownloader-m3u-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var written = Path.Combine(dir, "a.m3u8");
+            var merged = Path.Combine(dir, "b.m3u8");
+            M3uWriter.Write(written, "Żółć", new[] { (Path.Combine(dir, "01 - Żółć.mp3"), "Żółć", 1.0) });
+            M3uWriter.MergeWrite(merged, "Żółć", new[] { (Path.Combine(dir, "01 - Żółć.mp3"), "Żółć", 1.0) });
+            M3uWriter.MergeWrite(merged, "Żółć", new[] { (Path.Combine(dir, "02 - B.mp3"), "B", 1.0) });
+
+            foreach (var file in new[] { written, merged })
+            {
+                var bytes = File.ReadAllBytes(file);
+                Assert.Equal(new byte[] { 0xEF, 0xBB, 0xBF, (byte)'#' }, bytes[..4]);
+            }
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
+    }
+
     private static int CountOccurrences(string text, string value)
     {
         var count = 0;

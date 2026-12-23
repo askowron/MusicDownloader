@@ -5,7 +5,7 @@
 Unicode true
 
 !ifndef VERSION
-  !define VERSION "1.0.6"
+  !define VERSION "1.0.7"
 !endif
 !ifndef APP_SIZE_KB
   !define APP_SIZE_KB "239500"

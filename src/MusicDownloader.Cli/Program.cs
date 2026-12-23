@@ -174,7 +174,7 @@ internal static class Program
                 }
 
                 var group = manager.CreatePlaylist(media.DisplayTitle);
-                Console.WriteLine($"Katalog: {group.Folder}" + (group.M3uPath is null ? "" : $"  (playlista .m3u)"));
+                Console.WriteLine($"Katalog: {group.Folder}" + (group.M3uPath is null ? "" : $"  (playlista .m3u8)"));
                 var total = media.Entries.Count;
                 var jobs = new List<DownloadJob>();
                 foreach (var entry in media.Entries)
@@ -267,7 +267,7 @@ internal static class Program
                   --single                                   tylko pojedynczy utwór (bez playlisty)
                   --playlist                                 zawsze cała playlista / kanał (bez limitu)
                   --no-subfolders                            nie twórz podkatalogów dla playlist
-                  --no-m3u                                   nie generuj plików .m3u
+                  --no-m3u                                   nie generuj plików .m3u8
                   --no-archive                               nie pomijaj duplikatów w playlistach
                   --no-thumbnail                             nie osadzaj okładek
                   --no-metadata                              nie dodawaj metadanych

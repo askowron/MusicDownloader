@@ -6,6 +6,24 @@ namespace MusicDownloader.Core.Services;
 /// <summary>Budowanie listy argumentów dla yt-dlp (czyste funkcje — łatwe do testowania).</summary>
 public static class YtDlpArgumentBuilder
 {
+    /// <summary>Pole pomocnicze yt-dlp z tytułem przygotowanym do nazwy pliku (tytuł w tagach pozostaje oryginalny).</summary>
+    private const string FileNameField = "mdl_name";
+
+    /// <summary>
+    /// Zamiany znaków niedozwolonych w Windows. Bez nich yt-dlp wstawia odpowiedniki pełnej szerokości
+    /// (｜ ＂ ： ⧸), których wiele odtwarzaczy nie obsługuje.
+    /// </summary>
+    private static readonly (string Pattern, string Replacement)[] FileNameReplacements =
+    [
+        (@"\s*\|\s*", " - "),
+        (@"\s*:\s+", " - "),
+        (@"[:/\\]", "-"),
+        ("\"", "'"),
+        (@"[<>?*]", ""),
+        (@"^\s+|\s+$", ""),
+        (@"^$", "audio"),
+    ];
+
     /// <summary>Argumenty zapytania o metadane (-J). <paramref name="playlist"/>: null = domyślnie, false = tylko pojedynczy utwór, true = cała playlista.</summary>
     public static List<string> BuildInfoArgs(string url, AppSettings settings, bool? playlist = null)
     {
@@ -45,6 +63,7 @@ public static class YtDlpArgumentBuilder
             "--windows-filenames",
             "--trim-filenames", "150",
             "-P", "home:" + job.OutputDirectory,
+            "--parse-metadata", $"title:%({FileNameField})s",
             "-o", BuildOutputTemplate(job, settings),
             "--progress-template", ProgressParser.ProgressTemplate,
             "--print", "before_dl:" + ProgressParser.TitleMarker + "%(title)s",
@@ -53,6 +72,17 @@ public static class YtDlpArgumentBuilder
             "-x",
             "--audio-format", job.Format.ToYtDlpName(),
         };
+
+        foreach (var (pattern, replacement) in FileNameReplacements)
+            args.AddRange(["--replace-in-metadata", FileNameField, pattern, replacement]);
+
+        if (job.Format == AudioFormat.Mp3)
+        {
+            // yt-dlp wymusza znacznik ID3v1, a ffmpeg zapisuje w nim surowe UTF-8, które odtwarzacze
+            // (np. Winamp) czytają jako ANSI („SĹ‚onecko”). Pełne dane są w ID3v2.3 (UTF-16).
+            args.AddRange(["--postprocessor-args", "Metadata+ffmpeg_o:-write_id3v1 0"]);
+            args.AddRange(["--postprocessor-args", "EmbedThumbnail+ffmpeg_o:-write_id3v1 0"]);
+        }
 
         if (!job.Format.IsLossless())
         {
@@ -91,7 +121,7 @@ public static class YtDlpArgumentBuilder
         var prefix = "";
         if (job.PlaylistIndex is int idx && settings.NumeratePlaylistFiles)
             prefix = idx.ToString("00", CultureInfo.InvariantCulture) + " - ";
-        return prefix + "%(title)s.%(ext)s";
+        return prefix + $"%({FileNameField})s.%(ext)s";
     }
 
     public static void AddNetworkArgs(List<string> args, AppSettings settings)

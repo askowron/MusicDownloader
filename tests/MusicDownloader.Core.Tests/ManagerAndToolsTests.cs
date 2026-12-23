@@ -80,7 +80,7 @@ public class DownloadManagerTests : IDisposable
         Assert.True(Directory.Exists(group.Folder));
         Assert.EndsWith("Moja_ playlista_", group.Folder);
         Assert.NotNull(group.M3uPath);
-        Assert.EndsWith(".m3u", group.M3uPath);
+        Assert.EndsWith(".m3u8", group.M3uPath);
 
         var job = _manager.AddUrlJob("https://example.invalid/x", "Utwór", "Kanał", 10, null, AudioFormat.Mp3, 320, group, 3, 10);
         Assert.Equal(group.Id, job.PlaylistGroupId);
